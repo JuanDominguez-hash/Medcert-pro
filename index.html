@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCert Pro - Preparación para Certificación Medical Assistant</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-heartbeat"></i>
+                <span>MedCert Pro</span>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-item" onclick="navigateTo('dashboard')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" onclick="navigateTo('blueprint')">
+                    <i class="fas fa-map"></i>
+                    <span>Blueprint</span>
+                </button>
+                <button class="nav-item" onclick="navigateTo('exam')">
+                    <i class="fas fa-pen-to-square"></i>
+                    <span>Simulador</span>
+                </button>
+                <button class="nav-item" onclick="navigateTo('study')">
+                    <i class="fas fa-book"></i>
+                    <span>Estudio</span>
+                </button>
+                <button class="nav-item" onclick="navigateTo('flashcards')">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Flashcards</span>
+                </button>
+                <button class="nav-item" onclick="navigateTo('glossary')">
+                    <i class="fas fa-book-medical"></i>
+                    <span>Glosario</span>
+                </button>
+                <button class="nav-item" onclick="navigateTo('profile')">
+                    <i class="fas fa-user"></i>
+                    <span>Perfil</span>
+                </button>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-container">
+                <div class="welcome-header">
+                    <i class="fas fa-heartbeat welcome-icon"></i>
+                    <h1>MedCert Pro</h1>
+                    <p class="welcome-subtitle">Tu camino hacia la certificación como Medical Assistant</p>
+                </div>
+                <div class="cert-cards">
+                    <div class="cert-card" onclick="selectCertification('CCMA')">
+                        <div class="cert-badge">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3>CCMA</h3>
+                        <p class="cert-name">Certified Clinical Medical Assistant</p>
+                        <div class="cert-details">
+                            <div class="cert-detail">
+                                <i class="fas fa-list-check"></i>
+                                <span>180 preguntas</span>
+                            </div>
+                            <div class="cert-detail">
+                                <i class="fas fa-clock"></i>
+                                <span>3 horas</span>
+                            </div>
+                            <div class="cert-detail">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Nivel: Intermedio-Avanzado</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary">Comenzar</button>
+                    </div>
+
+                    <div class="cert-card featured" onclick="selectCertification('CMA')">
+                        <div class="featured-badge">Más Popular</div>
+                        <div class="cert-badge">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>CMA</h3>
+                        <p class="cert-name">Certified Medical Assistant</p>
+                        <div class="cert-details">
+                            <div class="cert-detail">
+                                <i class="fas fa-list-check"></i>
+                                <span>200 preguntas</span>
+                            </div>
+                            <div class="cert-detail">
+                                <i class="fas fa-clock"></i>
+                                <span>3.5 horas</span>
+                            </div>
+                            <div class="cert-detail">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Nivel: Avanzado</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary">Comenzar</button>
+                    </div>
+
+                    <div class="cert-card" onclick="selectCertification('NCMA')">
+                        <div class="cert-badge">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3>NCMA</h3>
+                        <p class="cert-name">National Certified Medical Assistant</p>
+                        <div class="cert-details">
+                            <div class="cert-detail">
+                                <i class="fas fa-list-check"></i>
+                                <span>165 preguntas</span>
+                            </div>
+                            <div class="cert-detail">
+                                <i class="fas fa-clock"></i>
+                                <span>2.75 horas</span>
+                            </div>
+                            <div class="cert-detail">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Nivel: Intermedio</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary">Comenzar</button>
+                    </div>
+                </div>
+                <div class="welcome-footer">
+                    <p><i class="fas fa-shield-halved"></i> Contenido alineado con exámenes oficiales nacionales</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard-screen" class="screen">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <div>
+                        <h1>Hola, <span id="userName">MedCert Student</span> 👋</h1>
+                        <p class="subtitle">Preparándote para <strong id="userCert">CCMA</strong></p>
+                    </div>
+                    <button class="btn-primary" onclick="navigateTo('exam-config')">
+                        <i class="fas fa-play"></i> Iniciar Simulacro
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-list-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalQuestions">0</div>
+                            <div class="stat-label">Preguntas respondidas</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="accuracy">0%</div>
+                            <div class="stat-label">Precisión global</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="streak">0</div>
+                            <div class="stat-label">Racha de días</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="studyHours">0h</div>
+                            <div class="stat-label">Tiempo estudiado</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Rendimiento por Categoría</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-pie"></i> Distribución por Dominio</h3>
+                        <canvas id="domainChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Áreas Débiles Detectadas</h3>
+                    <div class="weak-areas" id="weakAreas">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3><i class="fas fa-book-open"></i> Continuar Estudiando</h3>
+                    <div class="progress-modules" id="progressModules">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-card" onclick="navigateTo('exam-config')">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>Simulacro Completo</span>
+                    </button>
+                    <button class="action-card" onclick="navigateTo('study')">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Modo Estudio</span>
+                    </button>
+                    <button class="action-card" onclick="navigateTo('flashcards')">
+                        <i class="fas fa-layer-group"></i>
+                        <span>Flashcards</span>
+                    </button>
+                    <button class="action-card" onclick="navigateTo('glossary')">
+                        <i class="fas fa-book-medical"></i>
+                        <span>Glosario Médico</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blueprint Screen -->
+        <div id="blueprint-screen" class="screen">
+            <div class="content-container">
+                <div class="page-header">
+                    <h1><i class="fas fa-map"></i> Blueprint de Estudio</h1>
+                    <p class="subtitle">Plan académico oficial por certificación</p>
+                </div>
+                <div class="blueprint-selector">
+                    <button class="blueprint-tab active" onclick="showBlueprint('CCMA')">CCMA</button>
+                    <button class="blueprint-tab" onclick="showBlueprint('CMA')">CMA</button>
+                    <button class="blueprint-tab" onclick="showBlueprint('NCMA')">NCMA</button>
+                </div>
+                <div id="blueprint-content">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Configuration Screen -->
+        <div id="exam-config-screen" class="screen">
+            <div class="config-container">
+                <div class="page-header">
+                    <h1><i class="fas fa-cog"></i> Configurar Simulacro</h1>
+                    <p class="subtitle">Personaliza tu examen de práctica</p>
+                </div>
+                <div class="config-card">
+                    <div class="config-section">
+                        <label><i class="fas fa-list"></i> Categorías</label>
+                        <div class="checkbox-grid" id="categorySelection">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="config-section">
+                        <label><i class="fas fa-signal"></i> Dificultad</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="difficulty" value="all" checked>
+                                <span>Todas</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="difficulty" value="easy">
+                                <span>Fácil</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="difficulty" value="medium">
+                                <span>Medio</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="difficulty" value="hard">
+                                <span>Difícil</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="config-section">
+                        <label><i class="fas fa-list-ol"></i> Número de Preguntas</label>
+                        <input type="number" id="numQuestions" value="20" min="10" max="200" class="config-input">
+                        <div class="config-hint">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Simulacro oficial: <span id="officialCount">180</span> preguntas</span>
+                        </div>
+                    </div>
+                    <div class="config-section">
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="timedMode" checked>
+                            <span><i class="fas fa-clock"></i> Modo con tiempo (simulación real)</span>
+                        </label>
+                    </div>
+                    <div class="config-actions">
+                        <button class="btn-secondary" onclick="navigateTo('dashboard')">
+                            <i class="fas fa-arrow-left"></i> Cancelar
+                        </button>
+                        <button class="btn-primary" onclick="startExam()">
+                            <i class="fas fa-play"></i> Iniciar Examen
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exam Screen -->
+        <div id="exam-screen" class="screen">
+            <div class="exam-container">
+                <div class="exam-header">
+                    <div class="exam-info">
+                        <span class="exam-progress">Pregunta <span id="currentQ">1</span> de <span id="totalQ">20</span></span>
+                    </div>
+                    <div class="exam-timer" id="examTimer">
+                        <i class="fas fa-clock"></i>
+                        <span id="timerDisplay">00:00:00</span>
+                    </div>
+                    <button class="exam-menu-btn" onclick="toggleQuestionMap()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+                <div class="exam-progress-bar">
+                    <div class="exam-progress-fill" id="examProgressBar"></div>
+                </div>
+                <div class="exam-content-wrapper">
+                    <div class="exam-question-area">
+                        <div class="question-tags" id="questionTags"></div>
+                        <div class="question-text" id="questionText"></div>
+                        <div class="question-options" id="questionOptions"></div>
+                        <div class="exam-actions">
+                            <button class="btn-secondary" onclick="previousQuestion()" id="prevBtn">
+                                <i class="fas fa-arrow-left"></i> Anterior
+                            </button>
+                            <button class="btn-outline" onclick="markQuestion()">
+                                <i class="fas fa-bookmark"></i> <span id="markText">Marcar</span>
+                            </button>
+                            <button class="btn-primary" onclick="nextQuestion()" id="nextBtn">
+                                Siguiente <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="question-map" id="questionMap">
+                        <div class="map-header">
+                            <h4>Mapa de Preguntas</h4>
+                            <button class="map-close" onclick="toggleQuestionMap()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <span class="legend-box answered"></span>
+                                <span>Respondida</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-box marked"></span>
+                                <span>Marcada</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-box unanswered"></span>
+                                <span>Sin responder</span>
+                            </div>
+                        </div>
+                        <div class="map-grid" id="mapGrid"></div>
+                        <button class="btn-danger" onclick="finishExam()" style="width: 100%; margin-top: 20px;">
+                            <i class="fas fa-check"></i> Finalizar Examen
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-container">
+                <div class="results-header">
+                    <div class="results-badge" id="resultsBadge">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h1 id="resultsTitle">¡Simulacro Completado!</h1>
+                    <p class="results-subtitle" id="resultsSubtitle"></p>
+                </div>
+                <div class="results-score">
+                    <div class="score-circle">
+                        <div class="score-value" id="scaledScore">0</div>
+                        <div class="score-label">Puntuación Escalada</div>
+                        <div class="score-range">Rango: 200-900</div>
+                    </div>
+                    <div class="score-details">
+                        <div class="score-detail">
+                            <span class="detail-label">Preguntas Correctas</span>
+                            <span class="detail-value" id="correctCount">0/0</span>
+                        </div>
+                        <div class="score-detail">
+                            <span class="detail-label">Porcentaje</span>
+                            <span class="detail-value" id="percentageScore">0%</span>
+                        </div>
+                        <div class="score-detail">
+                            <span class="detail-label">Tiempo Total</span>
+                            <span class="detail-value" id="totalTime">00:00:00</span>
+                        </div>
+                        <div class="score-detail">
+                            <span class="detail-label">Umbral de Aprobación</span>
+                            <span class="detail-value">560 (70%)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="results-by-category">
+                    <h3><i class="fas fa-chart-bar"></i> Resultados por Dominio</h3>
+                    <div id="categoryResults"></div>
+                </div>
+                <div class="results-actions">
+                    <button class="btn-secondary" onclick="navigateTo('dashboard')">
+                        <i class="fas fa-home"></i> Ir al Dashboard
+                    </button>
+                    <button class="btn-primary" onclick="reviewAnswers()">
+                        <i class="fas fa-eye"></i> Ver Explicaciones
+                    </button>
+                    <button class="btn-outline" onclick="navigateTo('exam-config')">
+                        <i class="fas fa-redo"></i> Nuevo Simulacro
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="review-screen" class="screen">
+            <div class="review-container">
+                <div class="review-header">
+                    <h1><i class="fas fa-clipboard-list"></i> Revisión de Respuestas</h1>
+                    <button class="btn-secondary" onclick="navigateTo('results')">
+                        <i class="fas fa-arrow-left"></i> Volver a Resultados
+                    </button>
+                </div>
+                <div class="review-filters">
+                    <button class="filter-btn active" onclick="filterReview('all')">Todas</button>
+                    <button class="filter-btn" onclick="filterReview('incorrect')">Solo Incorrectas</button>
+                    <button class="filter-btn" onclick="filterReview('marked')">Marcadas</button>
+                </div>
+                <div id="reviewContent"></div>
+            </div>
+        </div>
+
+        <!-- Study Mode Screen -->
+        <div id="study-screen" class="screen">
+            <div class="content-container">
+                <div class="page-header">
+                    <h1><i class="fas fa-book"></i> Modo Estudio</h1>
+                    <p class="subtitle">Aprende por módulos con mini-lecciones y práctica</p>
+                </div>
+                <div class="modules-grid" id="modulesGrid"></div>
+            </div>
+        </div>
+
+        <!-- Module Detail Screen -->
+        <div id="module-detail-screen" class="screen">
+            <div class="content-container">
+                <div class="page-header">
+                    <button class="btn-secondary" onclick="navigateTo('study')">
+                        <i class="fas fa-arrow-left"></i> Volver
+                    </button>
+                    <h1 id="moduleTitle"></h1>
+                </div>
+                <div class="module-content" id="moduleContent"></div>
+            </div>
+        </div>
+
+        <!-- Flashcards Screen -->
+        <div id="flashcards-screen" class="screen">
+            <div class="flashcards-container">
+                <div class="page-header">
+                    <h1><i class="fas fa-layer-group"></i> Flashcards Inteligentes</h1>
+                    <p class="subtitle">Repaso con sistema de repetición espaciada</p>
+                </div>
+                <div class="flashcard-controls">
+                    <select id="moduleFilter" onchange="filterFlashcards()" class="filter-select">
+                        <option value="all">Todos los Módulos</option>
+                    </select>
+                    <div class="flashcard-stats">
+                        <span><i class="fas fa-check-circle"></i> Dominadas: <strong id="masteredCount">0</strong></span>
+                        <span><i class="fas fa-clock"></i> Pendientes: <strong id="pendingCount">0</strong></span>
+                    </div>
+                </div>
+                <div class="flashcard-wrapper" id="flashcardWrapper">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="card-category" id="cardCategory"></div>
+                                <div class="card-question" id="cardQuestion"></div>
+                                <div class="flip-hint">
+                                    <i class="fas fa-sync-alt"></i>
+                                    <span>Click para ver respuesta</span>
+                                </div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div class="card-answer" id="cardAnswer"></div>
+                                <div class="card-details">
+                                    <div class="detail-section">
+                                        <strong><i class="fas fa-stethoscope"></i> Ejemplo Clínico:</strong>
+                                        <p id="cardExample"></p>
+                                    </div>
+                                    <div class="detail-section error">
+                                        <strong><i class="fas fa-exclamation-triangle"></i> Error Común:</strong>
+                                        <p id="cardError"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-actions" id="flashcardActions">
+                    <button class="rating-btn" onclick="rateCard('hard')" style="background: #ef4444;">
+                        <i class="fas fa-times"></i>
+                        <span>No lo sabía</span>
+                    </button>
+                    <button class="rating-btn" onclick="rateCard('medium')" style="background: #f59e0b;">
+                        <i class="fas fa-minus"></i>
+                        <span>Difícil</span>
+                    </button>
+                    <button class="rating-btn" onclick="rateCard('easy')" style="background: #10b981;">
+                        <i class="fas fa-check"></i>
+                        <span>Lo sabía</span>
+                    </button>
+                </div>
+                <div class="flashcard-progress">
+                    <div class="progress-text">
+                        Tarjeta <span id="currentCard">0</span> de <span id="totalCards">0</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="flashcardProgress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glossary Screen -->
+        <div id="glossary-screen" class="screen">
+            <div class="content-container">
+                <div class="page-header">
+                    <h1><i class="fas fa-book-medical"></i> Glosario Médico</h1>
+                    <p class="subtitle">Terminología esencial para la certificación</p>
+                </div>
+                <div class="glossary-search">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="glossarySearch" placeholder="Buscar término..." oninput="searchGlossary()">
+                    </div>
+                </div>
+                <div class="alphabet-filter" id="alphabetFilter"></div>
+                <div class="glossary-content" id="glossaryContent"></div>
+            </div>
+        </div>
+
+        <!-- Profile Screen -->
+        <div id="profile-screen" class="screen">
+            <div class="profile-container">
+                <div class="page-header">
+                    <h1><i class="fas fa-user"></i> Mi Perfil</h1>
+                </div>
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <div class="avatar-circle" id="avatarCircle">MS</div>
+                        <button class="btn-outline" onclick="editName()">
+                            <i class="fas fa-edit"></i> Editar Nombre
+                        </button>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <label>Nombre</label>
+                            <div class="info-value" id="profileName">MedCert Student</div>
+                        </div>
+                        <div class="info-item">
+                            <label>Certificación Objetivo</label>
+                            <div class="info-value">
+                                <select id="certSelect" onchange="changeCertification()" class="cert-select">
+                                    <option value="CCMA">CCMA - Certified Clinical Medical Assistant</option>
+                                    <option value="CMA">CMA - Certified Medical Assistant</option>
+                                    <option value="NCMA">NCMA - National Certified Medical Assistant</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-stats-grid">
+                    <div class="profile-stat">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-info">
+                            <div class="stat-number" id="profileHours">0h</div>
+                            <div class="stat-text">Horas Totales</div>
+                        </div>
+                    </div>
+                    <div class="profile-stat">
+                        <i class="fas fa-list-check"></i>
+                        <div class="stat-info">
+                            <div class="stat-number" id="profileQuestions">0</div>
+                            <div class="stat-text">Preguntas Respondidas</div>
+                        </div>
+                    </div>
+                    <div class="profile-stat">
+                        <i class="fas fa-bullseye"></i>
+                        <div class="stat-info">
+                            <div class="stat-number" id="profileAccuracy">0%</div>
+                            <div class="stat-text">Precisión Global</div>
+                        </div>
+                    </div>
+                    <div class="profile-stat">
+                        <i class="fas fa-fire"></i>
+                        <div class="stat-info">
+                            <div class="stat-number" id="profileStreak">0</div>
+                            <div class="stat-text">Racha Actual</div>
+                        </div>
+                    </div>
+                    <div class="profile-stat">
+                        <i class="fas fa-trophy"></i>
+                        <div class="stat-info">
+                            <div class="stat-number" id="profileBestStreak">0</div>
+                            <div class="stat-text">Mejor Racha</div>
+                        </div>
+                    </div>
+                    <div class="profile-stat">
+                        <i class="fas fa-pen-to-square"></i>
+                        <div class="stat-info">
+                            <div class="stat-number" id="profileExams">0</div>
+                            <div class="stat-text">Simulacros Completados</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-section">
+                    <h3><i class="fas fa-history"></i> Historial de Simulacros</h3>
+                    <div class="exam-history" id="examHistory"></div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn-danger" onclick="resetProgress()">
+                        <i class="fas fa-trash-alt"></i> Resetear Todo el Progreso
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+        <p>Cargando...</p>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
